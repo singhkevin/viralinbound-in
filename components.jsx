@@ -268,6 +268,27 @@ function Services() {
       list: ["Strategy & copy", "Design", "Development", "CMS & headless", "SEO foundations"],
       emoji: "✦",
     },
+    {
+      cls: "svc--social", num: "04",
+      title: <>Social Media <em>that sticks.</em></>,
+      body: "Strategy, content, scheduling and community care across every platform your audience actually uses. We make feeds worth following.",
+      list: ["Content strategy", "Community management", "Creator partnerships", "Analytics & reporting", "Account growth"],
+      emoji: "◈",
+    },
+    {
+      cls: "svc--perf", num: "05",
+      title: <>Performance <em>marketing.</em></>,
+      body: "Paid campaigns built around one metric: return. Google, Meta, LinkedIn — every rupee tracked, tested, and pushed harder.",
+      list: ["Paid social", "Google Ads", "Retargeting", "A/B testing", "ROAS optimization"],
+      emoji: "▲",
+    },
+    {
+      cls: "svc--apps", num: "06",
+      title: <>Apps & <em>software.</em></>,
+      body: "From concept to App Store. Mobile, web apps, SaaS — built clean and shipped on time. We handle the stack, you handle the vision.",
+      list: ["Mobile apps (iOS/Android)", "Web apps", "API integrations", "SaaS products", "Maintenance & support"],
+      emoji: "⌘",
+    },
   ];
 
   return (
@@ -276,20 +297,20 @@ function Services() {
       <div className="wrap">
         <div className="services__head">
           <div>
-            <span className="eyebrow">What we do · 03 services</span>
+            <span className="eyebrow">What we do · 06 services</span>
             <h2 className="mega" style={{ marginTop: 16 }}>
-              Three things.<br />
+              Six things.<br />
               <span className="t-serif">Done loudly.</span>
             </h2>
           </div>
-          <p>We don't do everything. We do three things, and we do them like our names are on the door — because they are.</p>
+          <p>We don't do everything. We do six things, and we do them like our names are on the door — because they are.</p>
         </div>
 
         <div className="svc-grid">
           {services.map((s, i) => (
             <article key={i} className={`svc ${s.cls} noise`} data-cursor="hot" data-label="VIEW">
               <div className="svc__num">
-                <span>{s.num} / 03</span>
+                <span>{s.num} / {String(services.length).padStart(2, '0')}</span>
                 <span>↗</span>
               </div>
               <h3 className="svc__title">{s.title}</h3>

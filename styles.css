@@ -1634,6 +1634,21 @@ section {
   color: var(--ink);
 }
 
+.svc--social {
+  background: var(--lava);
+  color: var(--paper);
+}
+
+.svc--perf {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.svc--apps {
+  background: var(--lilac);
+  color: var(--ink);
+}
+
 .svc__num {
   font-family: var(--f-mono);
   font-size: 12px;
