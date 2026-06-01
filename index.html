@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+      <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-47EZKKE1MT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-47EZKKE1MT');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viral Inbound — branding, UI/UX & websites that refuse to whisper.</title>
+  <meta name="description" content="A small, loud design studio building brands, products and websites for founders with taste. Bengaluru." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <template id="__bundler_thumbnail">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+      <rect width="200" height="200" fill="#FF3B7F"/>
+      <text x="100" y="92" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="40" fill="#0E0E0C">VI</text>
+      <text x="100" y="130" text-anchor="middle" font-family="serif" font-style="italic" font-size="24" fill="#E8FF00">loud.</text>
+    </svg>
+  </template>
+
+  <style>
+    body.no-noise .noise::before { display: none; }
+  </style>
+</head>
+<body class="pl-locked">
+  <div id="preloader" class="pl-noise">
+    <div class="pl-grid"></div>
+
+    <span class="pl-corner tl">VI ✦ viralinbound.in</span>
+    <span class="pl-corner tr">est. MMXX</span>
+    <span class="pl-corner bl">Bengaluru ◐ 12.97°N</span>
+    <span class="pl-corner br" id="pl-pct">0%</span>
+
+    <span class="pl-sticker" style="top: 14%; left: 8%; --r: -8deg; background: var(--pink); color: var(--paper); animation-delay: .4s;">No agency BS</span>
+    <span class="pl-sticker" style="top: 22%; right: 10%; --r: 6deg; background: var(--acid); color: var(--ink); animation-delay: .7s;">★ ★ ★ ★ ★</span>
+    <span class="pl-sticker" style="bottom: 18%; left: 12%; --r: -4deg; background: var(--blue); color: var(--paper); animation-delay: .9s;">Made loud</span>
+    <span class="pl-sticker" style="bottom: 24%; right: 14%; --r: 8deg; background: transparent; color: var(--paper); animation-delay: 1.1s;">Studio Open</span>
+
+    <div class="pl-stage">
+      <span class="pl-eyebrow">Booting the studio</span>
+      <h1 class="pl-title">
+        <span class="pl-row"><span class="pl-word" style="animation-delay: .15s">VIRAL</span></span>
+        <span class="pl-row"><span class="pl-word is-serif" style="animation-delay: .35s">inbound.</span></span>
+      </h1>
+      <div class="pl-meta">
+        <span>Branding · UI/UX · Web</span>
+        <div class="pl-bar"><i id="pl-bar-fill"></i></div>
+        <span class="pl-count" id="pl-num">00</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="root"></div>
+
+  <script>
+    // animated counter + bar, then dismiss
+    (function () {
+      const num = document.getElementById('pl-num');
+      const bar = document.getElementById('pl-bar-fill');
+      const pct = document.getElementById('pl-pct');
+      const pl  = document.getElementById('preloader');
+      let v = 0;
+      const minDuration = 1700; // ms — feels intentional, not laggy
+      const start = performance.now();
+      function tick(now) {
+        const t = Math.min(1, (now - start) / minDuration);
+        // ease out cubic
+        const eased = 1 - Math.pow(1 - t, 3);
+        v = Math.round(eased * 100);
+        num.textContent = String(v).padStart(2, '0');
+        if (pct) pct.textContent = v + '%';
+        bar.style.width = v + '%';
+        if (t < 1) requestAnimationFrame(tick);
+        else dismiss();
+      }
+      function dismiss() {
+        // wait one beat then sweep out
+        setTimeout(() => {
+          pl.classList.add('is-leaving');
+          document.body.classList.remove('pl-locked');
+          setTimeout(() => pl.remove(), 1100);
+        }, 220);
+      }
+      // start when DOM is ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(tick));
+      } else {
+        requestAnimationFrame(tick);
+      }
+    })();
+  </script>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="components.jsx"></script>
+  <script type="text/babel" src="hero-backdrop.jsx"></script>
+  <script type="text/babel" src="components-2.jsx"></script>
+  <script type="text/babel" src="allure.jsx"></script>
+  <script type="text/babel" src="lexicon.jsx"></script>
+  <script type="text/babel" src="live-canvas.jsx"></script>
+  <script type="text/babel" src="app.jsx"></script>
+</body>
+</html>
